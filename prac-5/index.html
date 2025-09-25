@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Pagination</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    .wrapper {
+      max-width: 400px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+      color: #333;
+    }
+
+    ul#studentsList {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+    }
+
+    ul#studentsList li {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      color: #444;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pagination button {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      background-color: #007BFF;
+      color: white;
+      cursor: pointer;
+    }
+
+    .pagination button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    #pageInfo {
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <h2>Student Profiles</h2>
+    <ul id="studentsList"></ul>
+    <div class="pagination">
+      <button id="prevBtn">Prev</button>
+      <span id="pageInfo"></span>
+      <button id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const students = [
+      { name: "Ohm", age: 20 },
+      { name: "Nisarg", age: 21 },
+      { name: "Jeet", age: 22 },
+      { name: "Naman", age: 19 },
+      { name: "Kalpendra", age: 20 },
+      { name: "Vidhi", age: 21 },
+      { name: "Rastee", age: 23 },
+      { name: "Falak", age: 22 },
+      { name: "Khushi", age: 20 }
+    ];
+
+    let currentPage = 1;
+    const itemsPerPage = 3;
+
+    function displayStudents() {
+      const list = document.getElementById("studentsList");
+      list.innerHTML = "";
+
+      const start = (currentPage - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      const currentStudents = students.slice(start, end);
+
+      currentStudents.forEach(student => {
+        const li = document.createElement("li");
+        li.textContent = `${student.name}, Age: ${student.age}`;
+        list.appendChild(li);
+      });
+
+      document.getElementById("pageInfo").textContent = `Page ${currentPage} of ${Math.ceil(students.length / itemsPerPage)}`;
+      document.getElementById("prevBtn").disabled = currentPage === 1;
+      document.getElementById("nextBtn").disabled = currentPage === Math.ceil(students.length / itemsPerPage);
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        displayStudents();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (currentPage < Math.ceil(students.length / itemsPerPage)) {
+        currentPage++;
+        displayStudents();
+      }
+    });
+
+    displayStudents();
+  </script>
+</body>
+
+</html>
